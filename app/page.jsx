@@ -1,6 +1,6 @@
 import { supabase } from '../supabaseClient';
 
-export const revalidate = 60; // Revalidate every 60 seconds
+export const revalidate = 3600; // Revalidate every 60 seconds
 
 async function fetchDeals() {
   const { data, error } = await supabase
