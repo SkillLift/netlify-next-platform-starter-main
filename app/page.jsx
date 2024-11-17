@@ -16,7 +16,7 @@ async function fetchDeals() {
   return data;
 }
 
-export default async function Page() {
+export default async function HomePage() {
   const deals = await fetchDeals();
 
   const currentDateTime = new Date().toLocaleString(); // Get the current local date and time
@@ -33,7 +33,10 @@ export default async function Page() {
             <p>Discounted Price: {deal.productPrice}</p>
             <p>Discount: {deal.discountPercentage}%</p>
             <p>
-              <a href={deal.productUrl} target="_blank" rel="noopener noreferrer">
+              <a
+                href={`/deals/${deal.id}`}
+                style={{ color: '#007bff', textDecoration: 'none' }}
+              >
                 View Product
               </a>
             </p>
