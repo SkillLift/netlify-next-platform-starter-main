@@ -33,10 +33,14 @@ export default async function ProductPage({ params }) {
     );
   }
 
+  // Get the current datetime
+  const currentDatetime = new Date().toLocaleString();
+
   // Render product details in a structured table format
   return (
     <div style={{ padding: '20px', fontFamily: 'Arial, sans-serif' }}>
       <h1 style={{ textAlign: 'center' }}>Product Details</h1>
+      
       <table
         style={{
           width: '100%',
@@ -85,6 +89,10 @@ export default async function ProductPage({ params }) {
                 style={{ maxWidth: '100%', height: 'auto' }}
               />
             </td>
+          </tr>
+          <tr>
+            <th style={styles.th}>Created At</th>
+            <td style={styles.td}>{currentDatetime}</td>
           </tr>
         </tbody>
       </table>
