@@ -2,10 +2,11 @@ import { supabase } from '../supabaseClient';
 
 export const revalidate = 3600; // Revalidate every 60 seconds
 
+// Fetch deals from Supabase
 async function fetchDeals() {
   const { data, error } = await supabase
     .from('deals_next')
-    .select('id, productTitle, originalPrice, productPrice, discountPercentage, productImage, productUrl')
+    .select('id, productTitle, originalPrice, productPrice, discountPercentage, productImage, productUrl, GUID') // Ensure GUID is included
     .order('addedDateTime', { ascending: false });
 
   if (error) {
@@ -34,7 +35,7 @@ export default async function HomePage() {
             <p>Discount: {deal.discountPercentage}%</p>
             <p>
               <a
-                href={`/deals/${deal.id}`}
+                href={`/deals/${deal.GUID}`} // Ensure GUID is correctly passed
                 style={{ color: '#007bff', textDecoration: 'none' }}
               >
                 View Product
