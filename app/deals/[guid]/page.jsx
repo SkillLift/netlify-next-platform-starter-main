@@ -1,6 +1,5 @@
 import { supabase } from '../../../supabaseClient';
 
-
 export const revalidate = 3600; // Revalidate every 3600 seconds (1 hour)
 
 // Fetch product details from Supabase based on the GUID
