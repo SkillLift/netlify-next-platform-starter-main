@@ -1,12 +1,28 @@
 import { supabase } from '../../../supabaseClient';
 
-export default async function ProductPage({ params }) {
-  // Await the params to ensure the GUID is resolved
-  const { guid } = await params; // Ensure params are awaited to properly extract the GUID
 
-  // Check if guid is undefined and return an error message
+export const revalidate = 3600; // Revalidate every 3600 seconds (1 hour)
+
+// Fetch product details from Supabase based on the GUID
+async function fetchProduct(guid) {
+  const { data: product, error } = await supabase
+    .from('deals_next')
+    .select('*')
+    .eq('GUID', guid) // Make sure 'GUID' matches your table schema
+    .single(); // Ensure we get only one product
+
+  if (error) {
+    console.log('Error fetching product:', error.message);
+    return null;
+  }
+
+  return product;
+}
+
+export default async function ProductPage({ params }) {
+  const { guid } = params; // Extract the GUID from the URL params
+
   if (!guid) {
-    console.error('GUID parameter is missing');
     return (
       <div style={{ textAlign: 'center', padding: '20px', fontFamily: 'Arial, sans-serif' }}>
         <h1>Error</h1>
@@ -15,16 +31,10 @@ export default async function ProductPage({ params }) {
     );
   }
 
-  // Query the Supabase table for the deal corresponding to the GUID
-  const { data: product, error } = await supabase
-    .from('deals_next')
-    .select('*')
-    .eq('GUID', guid) // Ensure the GUID column name matches your Supabase table
-    .single(); // Expect a single product for the given GUID
+  // Fetch product data
+  const product = await fetchProduct(guid);
 
-  // Handle potential errors or missing product
-  if (error || !product) {
-    console.error('Error fetching product:', error?.message || 'Product not found');
+  if (!product) {
     return (
       <div style={{ textAlign: 'center', padding: '20px', fontFamily: 'Arial, sans-serif' }}>
         <h1>Product Not Found</h1>
@@ -33,13 +43,12 @@ export default async function ProductPage({ params }) {
     );
   }
 
-  // Get the current datetime
-  const currentDatetime = new Date().toLocaleString();
+  const currentDatetime = new Date().toLocaleString(); // Get the current date and time
 
-  // Render product details in a structured table format
   return (
     <div style={{ padding: '20px', fontFamily: 'Arial, sans-serif' }}>
       <h1 style={{ textAlign: 'center' }}>Product Details</h1>
+      <p><strong>Current Local Time:</strong> {currentDatetime}</p> {/* Display current date and time */}
       
       <table
         style={{
