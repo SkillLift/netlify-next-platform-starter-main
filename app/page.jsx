@@ -1,14 +1,12 @@
 // Import Supabase client
 import { supabase } from '../supabaseClient';
 
-// Revalidate every 60 seconds
-export const revalidate = 3660;
-
+// Fetch deals from Supabase
 async function fetchDeals() {
   const { data, error } = await supabase
     .from('deals_next')
     .select(
-      'id, productTitle, originalPrice, productPrice, discountPercentage, productImage, productUrl'
+      'id, productTitle, originalPrice, productPrice, discountPercentage, productImage, productUrl, GUID'
     )
     .order('addedDateTime', { ascending: false });
 
@@ -20,11 +18,19 @@ async function fetchDeals() {
   return data;
 }
 
-// Page Component
-export default async function Page() {
+// Generate Static Params for ISR
+export async function generateStaticParams() {
   const deals = await fetchDeals();
 
-  const currentDateTime = new Date().toLocaleString(); // Get the current local date and time
+  return deals.map((deal) => ({
+    dealId: deal.id.toString(),
+  }));
+}
+
+// Home Page Component
+export default async function HomePage() {
+  const deals = await fetchDeals(); // Fetch deals at build time
+  const currentDateTime = new Date().toLocaleString(); // Get current server time
 
   return (
     <div>
@@ -39,11 +45,17 @@ export default async function Page() {
             <p>Original Price: {deal.originalPrice}</p>
             <p>Discounted Price: {deal.productPrice}</p>
             <p>Discount: {deal.discountPercentage}%</p>
+            {deal.productImage && (
+              <img
+                src={deal.productImage}
+                alt={deal.productTitle}
+                style={{ maxWidth: '200px', marginBottom: '10px' }}
+              />
+            )}
             <p>
               <a
-                href={deal.productUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`/deals/${deal.GUID}`}
+                style={{ color: '#007bff', textDecoration: 'none' }}
               >
                 View Product
               </a>
