@@ -1,24 +1,6 @@
 import { supabase } from '../../../supabaseClient';
 
-export const revalidate = 3600; // Revalidate every 3600 seconds (1 hour)
-
-// Generate Static Params for ISR
-export async function generateStaticParams() {
-  const { data, error } = await supabase
-    .from('deals_next')
-    .select('GUID');
-
-  if (error) {
-    console.log('Error fetching GUIDs:', error.message);
-    return [];
-  }
-
-  return data.map((deal) => ({
-    guid: deal.GUID,
-  }));
-}
-
-// Fetch product details from Supabase based on the GUID
+// Fetch product details at build time
 async function fetchProduct(guid) {
   const { data: product, error } = await supabase
     .from('deals_next')
@@ -34,6 +16,7 @@ async function fetchProduct(guid) {
   return product;
 }
 
+// Pre-rendered Product Page
 export default async function ProductPage({ params }) {
   const { guid } = params || {};
 
@@ -46,6 +29,7 @@ export default async function ProductPage({ params }) {
     );
   }
 
+  // Fetch product data at build time
   const product = await fetchProduct(guid);
 
   if (!product) {
