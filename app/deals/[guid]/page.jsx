@@ -1,24 +1,8 @@
 import { supabase } from '../../../supabaseClient';
 
-// Fetch product details at build time
-async function fetchProduct(guid) {
-  const { data: product, error } = await supabase
-    .from('deals_next')
-    .select('*')
-    .eq('GUID', guid)
-    .single();
-
-  if (error) {
-    console.log('Error fetching product:', error.message);
-    return null;
-  }
-
-  return product;
-}
-
-// Pre-rendered Product Page
+// Fetch product data using Supabase and display the static date
 export default async function ProductPage({ params }) {
-  const { guid } = params || {};
+  const { guid } = params; // Extract GUID from the dynamic route params
 
   if (!guid) {
     return (
@@ -29,10 +13,14 @@ export default async function ProductPage({ params }) {
     );
   }
 
-  // Fetch product data at build time
-  const product = await fetchProduct(guid);
+  // Fetch product data from Supabase using the GUID
+  const { data: product, error } = await supabase
+    .from('deals_next')
+    .select('*')
+    .eq('GUID', guid)
+    .single(); // Ensure we get only one product
 
-  if (!product) {
+  if (error) {
     return (
       <div style={{ textAlign: 'center', padding: '20px', fontFamily: 'Arial, sans-serif' }}>
         <h1>Product Not Found</h1>
@@ -41,12 +29,13 @@ export default async function ProductPage({ params }) {
     );
   }
 
-  const currentDatetime = new Date().toLocaleString();
+  // Static Date (calculated once at build time)
+  const currentDatetime = new Date().toLocaleString(); // Static Date (calculated at build)
 
   return (
     <div style={{ padding: '20px', fontFamily: 'Arial, sans-serif' }}>
       <h1 style={{ textAlign: 'center' }}>Product Details</h1>
-      <p><strong>Current Local Time:</strong> {currentDatetime}</p>
+      <p><strong>Current Local Time:</strong> {currentDatetime}</p> {/* Static Date */}
 
       <table style={{ width: '100%', maxWidth: '800px', margin: '0 auto', borderCollapse: 'collapse', border: '1px solid #ddd' }}>
         <tbody>
