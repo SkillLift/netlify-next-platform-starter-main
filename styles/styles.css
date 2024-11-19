@@ -12,7 +12,8 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-    cursor: pointer;
+    text-decoration: none; /* Remove underline */
+    color: inherit; /* Inherit text color */
   }
   
   .deal-item {
@@ -28,7 +29,7 @@
     transition: transform 0.3s;
   }
   
-  .deal-item:hover {
+  .deal-item-container:hover .deal-item {
     transform: scale(1.05);
   }
   
@@ -69,17 +70,6 @@
     font-size: 1em;
     font-weight: bold;
     margin-left: 10px;
-  }
-  
-  .deal-link {
-    color: #007bff;
-    text-decoration: none;
-    margin-top: 10px;
-    display: none; /* Hide the link */
-  }
-  
-  .deal-link:hover {
-    text-decoration: underline;
   }
   
   hr {

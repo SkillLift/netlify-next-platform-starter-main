@@ -48,34 +48,29 @@ export default async function HomePage() {
       </p>
       <ul className="deal-list">
         {deals.map((deal) => (
-          <li key={deal.id} className="deal-item-container">
+          <a key={deal.id} href={`/deals/${deal.GUID}`} className="deal-item-container">
             <div className="deal-item">
               <p className="deal-title">
                 {truncateTitle(deal.productTitle, 5)}
               </p>
               {deal.productImage && (
                 <img
-                  src={deal.productImage}
                   alt={deal.productTitle}
+                  src={deal.productImage}
+
                 />
               )}
               <div className="deal-prices">
-                <span className="original-price">{deal.originalPrice}</span>
-                <span className="discounted-price">{deal.productPrice}</span>
+                <span className="original-price">£{deal.originalPrice}</span>
+                <span className="discounted-price">£{deal.productPrice}</span>
                 <span className="deal-discount">{deal.discountPercentage}% off</span>
               </div>
-              <a
-                href={`/deals/${deal.GUID}`}
-                className="deal-link"
-              >
-                View Product
-              </a>
               <hr />
             </div>
             <div className="deal-label">
               {deal.discountPercentage >= 50 ? 'Sale' : 'New!'}
             </div>
-          </li>
+          </a>
         ))}
       </ul>
     </div>
