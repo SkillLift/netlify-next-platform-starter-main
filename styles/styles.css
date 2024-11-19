@@ -1,0 +1,100 @@
+/* styles.css */
+
+.deal-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  
+  .deal-item-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+  }
+  
+  .deal-item {
+    border: 1px solid #ddd;
+    padding: 16px;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+  
+  .deal-item:hover {
+    transform: scale(1.05);
+  }
+  
+  .deal-item img {
+    max-width: 150px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+  }
+  
+  .deal-title {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  
+  .original-price {
+    text-decoration: line-through;
+    color: gray;
+    margin-right: 10px;
+    font-size: 1.1em;
+  }
+  
+  .discounted-price {
+    color: red;
+    font-size: 1.4em;
+    font-weight: bold;
+  }
+  
+  .deal-prices {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+  
+  .deal-discount {
+    color: green;
+    font-size: 1em;
+    font-weight: bold;
+    margin-left: 10px;
+  }
+  
+  .deal-link {
+    color: #007bff;
+    text-decoration: none;
+    margin-top: 10px;
+    display: none; /* Hide the link */
+  }
+  
+  .deal-link:hover {
+    text-decoration: underline;
+  }
+  
+  hr {
+    width: 100%;
+    border: 1px solid #ddd;
+  }
+  
+  .deal-label {
+    background-color: orange;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+  }
+  

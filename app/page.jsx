@@ -1,5 +1,13 @@
-// Import Supabase client
 import { supabase } from '../supabaseClient';
+import '../styles/styles.css';
+
+// Function to truncate titles to a maximum of 5 words
+function truncateTitle(title, wordLimit) {
+  if (!title) return ''; // Add null check
+  const words = title.split(' ');
+  if (words.length <= wordLimit) return title;
+  return words.slice(0, wordLimit).join(' ') + '...';
+}
 
 // Fetch deals from Supabase
 async function fetchDeals() {
@@ -11,7 +19,7 @@ async function fetchDeals() {
     .order('addedDateTime', { ascending: false });
 
   if (error) {
-    console.log('Error fetching deals:', error.message);
+    console.error('Error fetching deals:', error.message);
     return [];
   }
 
@@ -38,29 +46,35 @@ export default async function HomePage() {
       <p>
         <strong>Current Local Time:</strong> {currentDateTime}
       </p>
-      <ul>
+      <ul className="deal-list">
         {deals.map((deal) => (
-          <li key={deal.id}>
-            <p>Title: {deal.productTitle}</p>
-            <p>Original Price: {deal.originalPrice}</p>
-            <p>Discounted Price: {deal.productPrice}</p>
-            <p>Discount: {deal.discountPercentage}%</p>
-            {deal.productImage && (
-              <img
-                src={deal.productImage}
-                alt={deal.productTitle}
-                style={{ maxWidth: '200px', marginBottom: '10px' }}
-              />
-            )}
-            <p>
+          <li key={deal.id} className="deal-item-container">
+            <div className="deal-item">
+              <p className="deal-title">
+                {truncateTitle(deal.productTitle, 5)}
+              </p>
+              {deal.productImage && (
+                <img
+                  src={deal.productImage}
+                  alt={deal.productTitle}
+                />
+              )}
+              <div className="deal-prices">
+                <span className="original-price">{deal.originalPrice}</span>
+                <span className="discounted-price">{deal.productPrice}</span>
+                <span className="deal-discount">{deal.discountPercentage}% off</span>
+              </div>
               <a
                 href={`/deals/${deal.GUID}`}
-                style={{ color: '#007bff', textDecoration: 'none' }}
+                className="deal-link"
               >
                 View Product
               </a>
-            </p>
-            <hr />
+              <hr />
+            </div>
+            <div className="deal-label">
+              {deal.discountPercentage >= 50 ? 'Sale' : 'New!'}
+            </div>
           </li>
         ))}
       </ul>
