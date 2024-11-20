@@ -47,7 +47,7 @@ export default async function HomePage() {
   const currentDateTime = new Date().toLocaleString(); // Get current server time
 
   return (
-    <div>
+    <div className="homepage">
       <h1>Deals</h1>
       <p>
         <strong>Current Local Time:</strong> {currentDateTime}
