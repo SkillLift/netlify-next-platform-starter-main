@@ -55,9 +55,8 @@ export default async function HomePage() {
               </p>
               {deal.productImage && (
                 <img
-                  alt={deal.productTitle}
                   src={deal.productImage}
-
+                  alt={deal.productTitle}
                 />
               )}
               <div className="deal-prices">
