@@ -27,7 +27,7 @@
   position: relative;
   overflow: hidden;
   transition: transform 0.3s;
-  height: 100%; /* Make sure the item takes the full height available */
+  height: 100%;
 }
 
 .deal-item-container:hover .deal-item {
@@ -36,21 +36,21 @@
 
 .deal-item img {
   width: 150px;
-  height: 150px; /* Ensure the image has consistent height */
-  object-fit: cover; /* Cover ensures the image fits within the dimensions */
+  height: 150px;
+  object-fit: cover;
   margin-bottom: 10px;
   border-radius: 4px;
 }
 
 .deal-title {
-  font-size: 1.2em;
-  font-weight: bold;
+  font-size: 1em;
+  font-weight: 300; /* Thinner font weight */
   margin-bottom: 10px;
 }
 
 .original-price {
   text-decoration: line-through;
-  color: gray;
+  color: black;
   margin-right: 10px;
   font-size: 1.1em;
 }
@@ -66,13 +66,6 @@
   align-items: center;
   justify-content: center;
   margin-bottom: 10px;
-}
-
-.deal-discount {
-  color: green;
-  font-size: 1em;
-  font-weight: bold;
-  margin-left: 10px;
 }
 
 hr {
@@ -93,14 +86,14 @@ hr {
 
 @media (max-width: 600px) {
   .deal-list {
-    grid-template-columns: repeat(2, 1fr); /* 2 deals in a row on small screens */
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .deal-title {
-    font-size: 1em; /* Smaller font size for titles on small screens */
+    font-size: 0.9em;
   }
 
-  .original-price, .discounted-price, .deal-discount {
-    font-size: 0.9em; /* Smaller font size for prices on small screens */
+  .original-price, .discounted-price {
+    font-size: 0.9em;
   }
 }

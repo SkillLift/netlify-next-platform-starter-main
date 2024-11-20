@@ -1,46 +1,80 @@
-import Image from 'next/image';
 import Link from 'next/link';
-import netlifyLogo from 'public/netlify-logo.svg';
-import githubLogo from 'public/images/github-mark-white.svg';
 
-const navItems = [
-    { linkText: 'Home', href: '/' },
-    { linkText: 'Revalidation', href: '/revalidation' },
-    { linkText: 'Image CDN', href: '/image-cdn' },
-    { linkText: 'Edge Function', href: '/edge' },
-    { linkText: 'Blobs', href: '/blobs' },
-    { linkText: 'Classics', href: '/classics' }
-];
+const Header = () => {
+  return (
+    <header style={styles.header}>
+      <div style={styles.topNav}>
+        <div style={styles.logoContainer}>
+          <Link href="/" style={styles.logoText}>Logo</Link>
+        </div>
+        <div style={styles.authLinks}>
+          <Link href="/signin" style={styles.authLink}>
+            <span role="img" aria-label="sign-in">🔒</span> SIGN IN
+          </Link>
+          <Link href="/signup" style={styles.authLink}>
+            <span role="img" aria-label="sign-up">📝</span> SIGN UP
+          </Link>
+        </div>
+      </div>
+      <nav style={styles.navLinks}>
+        <Link href="/iphone-cases" style={styles.navLink}>iPhone cases</Link>
+        <Link href="/ipad-cases" style={styles.navLink}>iPad cases</Link>
+        <Link href="/samsung-cases" style={styles.navLink}>Cases for Samsung</Link>
+        <Link href="/collections" style={styles.navLink}>Collections</Link>
+      </nav>
+    </header>
+  );
+};
 
-export function Header() {
-    return (
-        <nav className="flex flex-wrap items-center gap-4 pt-6 pb-12 sm:pt-12 md:pb-24">
-            <Link href="/">
-                <Image src={netlifyLogo} alt="Netlify logo" />
-            </Link>
-            {!!navItems?.length && (
-                <ul className="flex flex-wrap gap-x-4 gap-y-1">
-                    {navItems.map((item, index) => (
-                        <li key={index}>
-                            <Link
-                                href={item.href}
-                                className="inline-block px-1.5 py-1 transition hover:opacity-80 sm:px-3 sm:py-2"
-                            >
-                                {item.linkText}
-                            </Link>
-                        </li>
-                    ))}
-                </ul>
-            )}
-            <div className="flex-grow justify-end hidden lg:flex lg:mr-1">
-                <Link
-                    href="https://github.com/netlify-templates/next-platform-starter"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    <Image src={githubLogo} alt="GitHub logo" className="w-7" />
-                </Link>
-            </div>
-        </nav>
-    );
-}
+const styles = {
+  header: {
+    backgroundColor: '#fff',
+    borderBottom: '1px solid #ddd',
+    padding: '10px 20px',
+    position: 'sticky',
+    top: 0,
+    width: '100%',
+    zIndex: 1000,
+  },
+  topNav: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  logoContainer: {
+    textAlign: 'center',
+    flexGrow: 1,
+  },
+  logoText: {
+    fontSize: '24px',
+    fontWeight: 'bold',
+    color: '#333',
+    textDecoration: 'none',
+  },
+  authLinks: {
+    display: 'flex',
+    gap: '20px',
+  },
+  authLink: {
+    color: '#333',
+    textDecoration: 'none',
+    fontWeight: 'bold',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '5px',
+  },
+  navLinks: {
+    display: 'flex',
+    justifyContent: 'center',
+    gap: '20px',
+    marginTop: '10px',
+  },
+  navLink: {
+    color: '#007bff',
+    textDecoration: 'none',
+    fontWeight: 'bold',
+    cursor: 'pointer',
+  }
+};
+
+export default Header;

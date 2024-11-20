@@ -9,6 +9,12 @@ function truncateTitle(title, wordLimit) {
   return words.slice(0, wordLimit).join(' ') + '...';
 }
 
+// Function to get a random label
+function getRandomLabel() {
+  const labels = ['New', 'Hot', 'Best choice', 'Sale'];
+  return labels[Math.floor(Math.random() * labels.length)];
+}
+
 // Fetch deals from Supabase
 async function fetchDeals() {
   const { data, error } = await supabase
@@ -50,24 +56,23 @@ export default async function HomePage() {
         {deals.map((deal) => (
           <a key={deal.id} href={`/deals/${deal.GUID}`} className="deal-item-container">
             <div className="deal-item">
-              <p className="deal-title">
-                {truncateTitle(deal.productTitle, 5)}
-              </p>
               {deal.productImage && (
                 <img
                   src={deal.productImage}
                   alt={deal.productTitle}
                 />
               )}
+              <p className="deal-title">
+                {truncateTitle(deal.productTitle, 5)}
+              </p>
               <div className="deal-prices">
                 <span className="original-price">£{deal.originalPrice}</span>
                 <span className="discounted-price">£{deal.productPrice}</span>
-                <span className="deal-discount">{deal.discountPercentage}% off</span>
               </div>
               <hr />
             </div>
             <div className="deal-label">
-              {deal.discountPercentage >= 50 ? 'Sale' : 'New!'}
+              {getRandomLabel()}
             </div>
           </a>
         ))}
