@@ -50,7 +50,6 @@
   overflow: hidden;
   transition: transform 0.3s;
   height: 100%;
-  min-height: 300px; /* Ensure uniform height for all deal items */
 }
 
 .deal-item-container:hover .deal-item {
@@ -69,6 +68,7 @@
   font-size: 1em;
   font-weight: 300; /* Thinner font weight */
   margin-bottom: 10px;
+  flex-grow: 1; /* Allow title to take up available space */
 }
 
 .original-price {
@@ -105,4 +105,20 @@ hr {
   position: absolute;
   top: 10px;
   right: 10px;
+}
+
+.label-sale {
+  background-color: red;
+}
+
+.label-hot {
+  background-color: #ff4500; /* OrangeRed */
+}
+
+.label-new {
+  background-color: green;
+}
+
+.label-best {
+  background-color: gold;
 }

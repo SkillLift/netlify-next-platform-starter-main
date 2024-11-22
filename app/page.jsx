@@ -11,7 +11,12 @@ function truncateTitle(title, wordLimit) {
 
 // Function to get a random label
 function getRandomLabel() {
-  const labels = ['New', 'Hot', 'Best choice', 'Sale'];
+  const labels = [
+    { label: 'New', className: 'label-new' },
+    { label: 'Hot!', className: 'label-hot' },
+    { label: 'Best choice', className: 'label-best' },
+    { label: 'Sale', className: 'label-sale' }
+  ];
   return labels[Math.floor(Math.random() * labels.length)];
 }
 
@@ -53,29 +58,32 @@ export default async function HomePage() {
         <strong>Current Local Time:</strong> {currentDateTime}
       </p>
       <ul className="deal-list">
-        {deals.map((deal) => (
-          <a key={deal.id} href={`/deals/${deal.GUID}`} className="deal-item-container">
-            <div className="deal-item">
-              {deal.productImage && (
-                <img
-                  src={deal.productImage}
-                  alt={deal.productTitle}
-                />
-              )}
-              <p className="deal-title">
-                {truncateTitle(deal.productTitle, 5)}
-              </p>
-              <div className="deal-prices">
-                <span className="original-price">£{deal.originalPrice}</span>
-                <span className="discounted-price">£{deal.productPrice}</span>
+        {deals.map((deal) => {
+          const { label, className } = getRandomLabel();
+          return (
+            <a key={deal.id} href={`/deals/${deal.GUID}`} className="deal-item-container">
+              <div className="deal-item">
+                {deal.productImage && (
+                  <img
+                    src={deal.productImage}
+                    alt={deal.productTitle}
+                  />
+                )}
+                <p className="deal-title">
+                  {truncateTitle(deal.productTitle, 5)}
+                </p>
+                <div className="deal-prices">
+                  <span className="original-price">£{deal.originalPrice}</span>
+                  <span className="discounted-price">£{deal.productPrice}</span>
+                </div>
+                <hr />
               </div>
-              <hr />
-            </div>
-            <div className="deal-label">
-              {getRandomLabel()}
-            </div>
-          </a>
-        ))}
+              <div className={`deal-label ${className}`}>
+                {label}
+              </div>
+            </a>
+          );
+        })}
       </ul>
     </div>
   );
