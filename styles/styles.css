@@ -50,6 +50,7 @@
   overflow: hidden;
   transition: transform 0.3s;
   height: 100%;
+  min-height: 300px; /* Ensure uniform height for all deal items */
 }
 
 .deal-item-container:hover .deal-item {
@@ -57,8 +58,8 @@
 }
 
 .deal-item img {
-  width: 100%;
-  height: auto;
+  width: 100px; /* Smaller image preview */
+  height: 100px; /* Fixed height for consistency */
   margin-bottom: 10px;
   border-radius: 4px;
   object-fit: contain;
