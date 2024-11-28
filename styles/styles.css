@@ -1,5 +1,6 @@
 /* styles.css */
 
+/* Home page styling */
 .homepage {
   border: 2px solid #ddd;
   padding: 20px;
@@ -121,4 +122,84 @@ hr {
 
 .label-best {
   background-color: gold;
+}
+
+/* Product page styling */
+.product-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  font-family: 'Arial, sans-serif';
+}
+
+/* Center aligned title */
+.product-page h1 {
+  text-align: center;
+  font-size: 2em;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+/* Current time paragraph styling */
+.product-page p {
+  text-align: center;
+  font-size: 1.1em;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+/* Styling for the product table */
+.product-page table {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  border-collapse: collapse;
+  border: 1px solid #ddd;
+}
+
+/* Table header styling */
+.product-page th {
+  text-align: left;
+  background-color: #f8f8f8;
+  padding: 12px;
+  border: 1px solid #ddd;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Table data cell styling */
+.product-page td {
+  padding: 12px;
+  border: 1px solid #ddd;
+  color: #333;
+}
+
+/* Product URL link styling */
+.product-page a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.product-page a:hover {
+  text-decoration: underline;
+}
+
+/* Product image styling */
+.product-page img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive design for mobile devices */
+@media (max-width: 600px) {
+  .product-page table, .product-page th, .product-page td {
+    font-size: 0.9em;
+  }
 }

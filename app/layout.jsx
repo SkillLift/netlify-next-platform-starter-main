@@ -5,7 +5,7 @@ import Header from '../components/header'; // Adjust the import path as needed
 export const metadata = {
     title: {
         template: '%s | Netlify',
-        default: 'Netlify Starter'
+        default: 'Huge Bargains UK'
     }
 };
 
