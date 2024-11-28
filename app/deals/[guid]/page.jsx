@@ -1,6 +1,6 @@
 "use client";
 
-import { useParams } from 'next/navigation'; // Corrected import
+import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { supabase } from '../../../supabaseClient'; // Adjust path as needed
 
@@ -23,7 +23,7 @@ async function fetchProductData(guid) {
 }
 
 export default function ProductPage() {
-  const params = useParams(); // Updated to useParams from next/navigation
+  const params = useParams();
   const { guid } = params;
 
   const [product, setProduct] = useState(null);
@@ -36,9 +36,9 @@ export default function ProductPage() {
 
   if (!product) {
     return (
-      <div style={{ textAlign: 'center', padding: '20px', fontFamily: 'Arial, sans-serif' }}>
-        <h1>Product Not Found</h1>
-        <p>The requested product could not be found. Please check the URL and try again.</p>
+      <div style={styles.errorContainer}>
+        <h1 style={styles.errorTitle}>Product Not Found</h1>
+        <p style={styles.errorText}>The requested product could not be found. Please check the URL and try again.</p>
       </div>
     );
   }
@@ -82,7 +82,7 @@ export default function ProductPage() {
             rel="noopener noreferrer"
             style={styles.buyButton}
           >
-            Buy Now
+            Get Deal
           </a>
         </div>
       </div>
@@ -99,10 +99,10 @@ const styles = {
   },
   header: {
     textAlign: 'center',
-    marginBottom: '40px',
+    marginBottom: '20px',
   },
   pageTitle: {
-    fontSize: '2.5rem',
+    fontSize: '2rem',
     color: '#333',
     marginBottom: '10px',
   },
@@ -112,10 +112,8 @@ const styles = {
   },
   productSection: {
     display: 'flex',
-    flexWrap: 'wrap',
-    gap: '20px',
-    maxWidth: '1200px',
-    margin: '0 auto',
+    flexDirection: 'row',
+    alignItems: 'flex-start',
     backgroundColor: '#fff',
     borderRadius: '8px',
     boxShadow: '0 4px 8px rgba(0, 0, 0, 0.1)',
@@ -137,9 +135,6 @@ const styles = {
   detailsContainer: {
     flex: '1 1 50%',
     padding: '20px',
-    display: 'flex',
-    flexDirection: 'column',
-    justifyContent: 'center',
   },
   price: {
     fontSize: '2rem',
@@ -163,12 +158,11 @@ const styles = {
   },
   buyButton: {
     display: 'inline-block',
-    padding: '15px 30px',
+    padding: '10px 20px',
     fontSize: '1rem',
     color: '#fff',
     backgroundColor: '#007bff',
     textDecoration: 'none',
-    textAlign: 'center',
     borderRadius: '5px',
     boxShadow: '0 2px 4px rgba(0, 0, 0, 0.2)',
     transition: 'background-color 0.3s',
