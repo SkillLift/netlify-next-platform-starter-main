@@ -1,22 +1,8 @@
-// Import Supabase client
+"use client";
+
+import { useParams } from 'next/navigation'; // Corrected import
+import { useEffect, useState } from 'react';
 import { supabase } from '../../../supabaseClient'; // Adjust path as needed
-
-// Fetch deals from Supabase
-async function fetchDeals() {
-  const { data, error } = await supabase
-    .from('deals_next')
-    .select(
-      'id, productTitle, originalPrice, productPrice, discountPercentage, productImage, productUrl, GUID'
-    )
-    .order('addedDateTime', { ascending: false });
-
-  if (error) {
-    console.log('Error fetching deals:', error.message);
-    return [];
-  }
-
-  return data;
-}
 
 // Fetch product data from Supabase based on GUID
 async function fetchProductData(guid) {
@@ -36,24 +22,23 @@ async function fetchProductData(guid) {
   return data;
 }
 
-// Generate Static Params for ISR (use GUID for dynamic paths)
-export async function generateStaticParams() {
-  const deals = await fetchDeals();  // Now fetchDeals is available
-
-  return deals.map((deal) => ({
-    guid: deal.GUID, // Use GUID for dynamic paths
-  }));
-}export default async function ProductPage({ params }) {
+export default function ProductPage() {
+  const params = useParams(); // Updated to useParams from next/navigation
   const { guid } = params;
-  const product = await fetchProductData(guid);
+
+  const [product, setProduct] = useState(null);
+
+  useEffect(() => {
+    if (guid) {
+      fetchProductData(guid).then(data => setProduct(data));
+    }
+  }, [guid]);
 
   if (!product) {
     return (
-      <div style={styles.errorContainer}>
-        <h1 style={styles.errorTitle}>Product Not Found</h1>
-        <p style={styles.errorText}>
-          We couldn't find the product you're looking for. Please check the URL or browse other deals.
-        </p>
+      <div style={{ textAlign: 'center', padding: '20px', fontFamily: 'Arial, sans-serif' }}>
+        <h1>Product Not Found</h1>
+        <p>The requested product could not be found. Please check the URL and try again.</p>
       </div>
     );
   }
@@ -104,6 +89,7 @@ export async function generateStaticParams() {
     </div>
   );
 }
+
 
 const styles = {
   pageContainer: {
