@@ -74,7 +74,7 @@ export default function ProductPage() {
             Save {product.discountPercentage}%!
           </p>
           <p style={styles.description}>
-            Get this amazing deal before it’s gone. Click the button below to purchase.
+            Get this amazing deal before it&apos;s gone. Click the button below to purchase.
           </p>
           <a
             href={product.productUrl}
@@ -89,7 +89,6 @@ export default function ProductPage() {
     </div>
   );
 }
-
 
 const styles = {
   pageContainer: {
@@ -194,6 +193,5 @@ const styles = {
   },
   errorText: {
     fontSize: '1rem',
-  },
-  
+  }
 };
