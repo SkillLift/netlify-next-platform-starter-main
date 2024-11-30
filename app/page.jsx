@@ -65,7 +65,6 @@ export default async function HomePage() {
 
   return (
     <div className="homepage">
-      <h1>Today's Deals</h1>
       <p>
         <strong>Current Local Time:</strong> {currentDateTime}
       </p>
