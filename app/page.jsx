@@ -1,5 +1,13 @@
 import { supabase } from '../supabaseClient';
-import '../styles/styles.css';
+import '../styles/styles.css'; // Default to PC styles
+
+// Dynamically load the mobile stylesheet if on a smaller screen
+if (typeof window !== 'undefined') {
+  const isMobile = window.matchMedia('(max-width: 768px)').matches;
+  if (isMobile) {
+    import('../styles/style_ph.css');
+  }
+}
 
 // Function to truncate titles to a maximum of 5 words
 function truncateTitle(title, wordLimit) {

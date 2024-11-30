@@ -1,0 +1,212 @@
+/* General Reset */
+body, h1, h2, h3, p, ul, li, table {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    color: #333;
+  }
+  
+  body {
+    background-color: #f4f4f9;
+    line-height: 1.6;
+  }
+  
+  a {
+    text-decoration: none;
+    color: #007bff;
+  }
+  
+  a:hover {
+    text-decoration: underline;
+  }
+  
+  /* Homepage Styling */
+  .homepage {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .homepage h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #007bff;
+  }
+  
+  .deal-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+  }
+  
+  .deal-item-container {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+    transition: box-shadow 0.3s, transform 0.3s;
+  }
+  
+  .deal-item-container:hover {
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-5px);
+  }
+  
+  .deal-item img {
+    width: 100%;
+    max-height: 150px;
+    object-fit: contain;
+    margin-bottom: 10px;
+    border-radius: 4px;
+  }
+  
+  .deal-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+  
+  .deal-prices {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 8px;
+  }
+  
+  .original-price {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 1rem;
+  }
+  
+  .discounted-price {
+    font-size: 1.4rem;
+    color: #e63946;
+    font-weight: bold;
+  }
+  
+  .deal-label {
+    background: #e63946;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 4px;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 0.8rem;
+    font-weight: bold;
+  }
+  
+  @media (max-width: 768px) {
+    .deal-list {
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+  
+    .deal-title {
+      font-size: 1rem;
+    }
+  }
+  
+  /* Product Page Styling */
+  .product-page {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .product-page h1 {
+    text-align: center;
+    font-size: 2.2rem;
+    color: #007bff;
+    margin-bottom: 20px;
+  }
+  
+  .product-page img {
+    max-width: 100%;
+    border-radius: 8px;
+    margin: 20px 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .product-details {
+    margin: 20px 0;
+  }
+  
+  .product-details table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .product-details th, .product-details td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+  }
+  
+  .product-details th {
+    background: #f4f4f9;
+    font-weight: bold;
+  }
+  
+  .product-details td {
+    color: #555;
+  }
+  
+  .product-price {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #e63946;
+    margin: 20px 0;
+    text-align: center;
+  }
+  
+  /* Footer Styling */
+  .footer {
+    margin-top: 40px;
+    padding: 20px;
+    background: #007bff;
+    color: #fff;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+  
+  .footer a {
+    color: #fff;
+    font-weight: bold;
+  }
+  
+  .footer a:hover {
+    text-decoration: underline;
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 600px) {
+    .product-page h1 {
+      font-size: 1.8rem;
+    }
+  
+    .product-details th, .product-details td {
+      font-size: 0.9rem;
+    }
+  
+    .deal-title {
+      font-size: 0.9rem;
+    }
+  
+    .original-price, .discounted-price {
+      font-size: 0.9rem;
+    }
+  
+    .deal-label {
+      font-size: 0.7rem;
+    }
+  }
+  
