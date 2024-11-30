@@ -5,8 +5,7 @@ import '../styles/styles.css';
 function truncateTitle(title, wordLimit) {
   if (!title) return ''; // Add null check
   const words = title.split(' ');
-  if (words.length <= wordLimit) return title;
-  return words.slice(0, wordLimit).join(' ') + '...';
+  return words.length > wordLimit ? words.slice(0, wordLimit).join(' ') + '...' : title;
 }
 
 // Function to get a random label
@@ -20,12 +19,19 @@ function getRandomLabel() {
   return labels[Math.floor(Math.random() * labels.length)];
 }
 
-// Fetch deals from Supabase
+// Function to get the start of today (midnight)
+function getStartOfToday() {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0); // Set to midnight
+  return today;
+}
+
+// Fetch deals from Supabase and filter for today's deals
 async function fetchDeals() {
   const { data, error } = await supabase
     .from('deals_next')
     .select(
-      'id, productTitle, originalPrice, productPrice, discountPercentage, productImage, productUrl, GUID'
+      'id, productTitle, originalPrice, productPrice, discountPercentage, productImage, productUrl, GUID, addedDateTime'
     )
     .order('addedDateTime', { ascending: false });
 
@@ -34,7 +40,13 @@ async function fetchDeals() {
     return [];
   }
 
-  return data;
+  const startOfToday = getStartOfToday();
+
+  // Filter deals to only show those added today
+  return data.filter((deal) => {
+    const addedDate = new Date(deal.addedDateTime);
+    return addedDate >= startOfToday;
+  });
 }
 
 // Generate Static Params for ISR
@@ -48,12 +60,12 @@ export async function generateStaticParams() {
 
 // Home Page Component
 export default async function HomePage() {
-  const deals = await fetchDeals(); // Fetch deals at build time
+  const deals = await fetchDeals(); // Fetch today's deals
   const currentDateTime = new Date().toLocaleString(); // Get current server time
 
   return (
     <div className="homepage">
-      <h1>Deals</h1>
+      <h1>Today's Deals</h1>
       <p>
         <strong>Current Local Time:</strong> {currentDateTime}
       </p>
