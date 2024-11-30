@@ -19,13 +19,11 @@
   .deal-list {
     grid-template-columns: repeat(2, 1fr); /* Ensure a minimum of two deals per row */
   }
+}
 
-  .deal-title {
-    font-size: 0.9em;
-  }
-
-  .original-price, .discounted-price {
-    font-size: 0.9em;
+@media (max-width: 400px) {
+  .deal-list {
+    grid-template-columns: 1fr; /* One item per row for very small screens */
   }
 }
 
@@ -58,8 +56,8 @@
 }
 
 .deal-item img {
-  width: 100px; /* Smaller image preview */
-  height: 100px; /* Fixed height for consistency */
+  width: 100px; /* Consistent image size */
+  height: 100px;
   margin-bottom: 10px;
   border-radius: 4px;
   object-fit: contain;
@@ -67,9 +65,9 @@
 
 .deal-title {
   font-size: 1em;
-  font-weight: 300; /* Thinner font weight */
+  font-weight: 300;
   margin-bottom: 10px;
-  flex-grow: 1; /* Allow title to take up available space */
+  flex-grow: 1;
 }
 
 .original-price {
@@ -124,6 +122,36 @@ hr {
   background-color: gold;
 }
 
+@media (max-width: 600px) {
+  .deal-label {
+    font-size: 0.7em;
+    padding: 2px 6px;
+  }
+
+  .deal-title {
+    font-size: 0.8em;
+  }
+
+  .original-price, .discounted-price {
+    font-size: 0.8em;
+  }
+
+  .deal-item {
+    padding: 12px;
+  }
+
+  .deal-item img {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+@media (max-width: 400px) {
+  .deal-item-container {
+    margin: 0 auto;
+  }
+}
+
 /* Product page styling */
 .product-page {
   max-width: 800px;
@@ -135,7 +163,6 @@ hr {
   font-family: 'Arial, sans-serif';
 }
 
-/* Center aligned title */
 .product-page h1 {
   text-align: center;
   font-size: 2em;
@@ -143,7 +170,6 @@ hr {
   margin-bottom: 20px;
 }
 
-/* Current time paragraph styling */
 .product-page p {
   text-align: center;
   font-size: 1.1em;
@@ -151,7 +177,6 @@ hr {
   margin-bottom: 20px;
 }
 
-/* Styling for the product table */
 .product-page table {
   width: 100%;
   max-width: 800px;
@@ -160,7 +185,6 @@ hr {
   border: 1px solid #ddd;
 }
 
-/* Table header styling */
 .product-page th {
   text-align: left;
   background-color: #f8f8f8;
@@ -170,14 +194,12 @@ hr {
   color: #333;
 }
 
-/* Table data cell styling */
 .product-page td {
   padding: 12px;
   border: 1px solid #ddd;
   color: #333;
 }
 
-/* Product URL link styling */
 .product-page a {
   color: #007bff;
   text-decoration: none;
@@ -187,7 +209,6 @@ hr {
   text-decoration: underline;
 }
 
-/* Product image styling */
 .product-page img {
   max-width: 100%;
   height: auto;
@@ -197,7 +218,6 @@ hr {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-/* Responsive design for mobile devices */
 @media (max-width: 600px) {
   .product-page table, .product-page th, .product-page td {
     font-size: 0.9em;
