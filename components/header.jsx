@@ -1,6 +1,7 @@
 "use client"; // Add this directive to make it a client component
 
 import React, { useState } from "react";
+import Link from "next/link"; // Import Link from next/link
 import "../styles/header.css"; // Link to the CSS file for styling
 
 const Header = () => {
@@ -11,7 +12,7 @@ const Header = () => {
       <nav className="navbar">
         {/* Logo Section */}
         <div className="logo">
-          <img src="/favicon.svg" alt="Favicon" className="logo-image" /> Huge Bargains
+          <img src="/favicon.svg" alt="Favicon" className="logo-image" /> Next Deals
         </div>
 
         {/* Hamburger Icon */}
@@ -26,13 +27,27 @@ const Header = () => {
 
         {/* Navigation Links */}
         <ul className={`nav-links ${menuOpen ? "show" : ""}`}>
-          <li><a href="/">Home</a></li>
-          <li><a href="/blogs">Blog</a></li>
-          <li><a href="/deals">Deals</a></li>
-          <li><a href="/featured">Featured</a></li>
-          <li><a href="/freebies">Freebies</a></li>
-          <li><a href="/Register">Register</a></li>
-          <li><a href="/login">Login</a></li>
+          <li>
+            <Link href="/">Home</Link>
+          </li>
+          <li>
+            <Link href="/blog">Blog</Link>
+          </li>
+          <li>
+            <Link href="/deals">Deals</Link>
+          </li>
+          <li>
+            <Link href="/featured">Featured</Link>
+          </li>
+          <li>
+            <Link href="/freebies">Freebies</Link>
+          </li>
+          <li>
+            <button className="register-button">Register</button>
+          </li>
+          <li>
+            <button className="login-button">Login</button>
+          </li>
         </ul>
       </nav>
     </header>
