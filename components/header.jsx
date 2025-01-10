@@ -11,7 +11,7 @@ const Header = () => {
       <nav className="navbar">
         {/* Logo Section */}
         <div className="logo">
-          <img src="/favicon.svg" alt="Favicon" className="logo-image" /> Next Deals
+          <img src="/favicon.svg" alt="Favicon" className="logo-image" /> Huge Bargains
         </div>
 
         {/* Hamburger Icon */}
