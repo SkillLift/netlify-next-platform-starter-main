@@ -23,7 +23,7 @@ function getRandomLabel() {
 // Fetch deals from Supabase
 async function fetchDeals() {
   const { data, error } = await supabase
-    .from('deals_next')
+    .from('deals_web')
     .select(
       'id, productTitle, originalPrice, productPrice, discountPercentage, productImage, productUrl, GUID'
     )

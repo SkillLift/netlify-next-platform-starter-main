@@ -7,7 +7,7 @@ import '../../styles/styles.css';
 // Fetch the top 20-30 deals with the highest discount percentage
 const fetchFreebieDeals = async () => {
   const { data, error } = await supabase
-    .from('deals_next')
+    .from('deals_web')
     .select('id, productTitle, originalPrice, productPrice, discountPercentage, productImage, productUrl, GUID')
     .order('discountPercentage', { ascending: false }) // Sorting by discountPercentage (highest first)
     .limit(30); // Limiting to 30 deals (you can adjust this between 20-30 as needed)

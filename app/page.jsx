@@ -37,7 +37,7 @@ function getStartOfToday() {
 // Fetch deals from Supabase and filter for today's deals
 async function fetchDeals() {
   const { data, error } = await supabase
-    .from('deals_next')
+    .from('deals_web')
     .select(
       'id, productTitle, originalPrice, productPrice, discountPercentage, productImage, productUrl, GUID, addedDateTime'
     )

@@ -7,7 +7,7 @@ import { supabase } from '../../../supabaseClient'; // Adjust path as needed
 // Fetch product data from Supabase based on GUID
 async function fetchProductData(guid) {
   const { data, error } = await supabase
-    .from('deals_next')
+    .from('deals_web')
     .select(
       'id, productTitle, originalPrice, productPrice, discountPercentage, productImage, productUrl, GUID'
     )

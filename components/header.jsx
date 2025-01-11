@@ -43,11 +43,15 @@ const Header = () => {
             <Link href="/freebies">Freebies</Link>
           </li>
           <li>
-            <button className="register-button">Register</button>
-          </li>
-          <li>
-            <button className="login-button">Login</button>
-          </li>
+    <Link href="/register">
+      <button className="register-button">Register</button>
+    </Link>
+  </li>
+  <li>
+    <Link href="/login">
+      <button className="login-button">Login</button>
+    </Link>
+  </li>
         </ul>
       </nav>
     </header>

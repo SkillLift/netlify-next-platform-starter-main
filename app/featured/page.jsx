@@ -8,7 +8,7 @@ import '../../styles/styles.css';
 // Fetch the latest 50 deals from Supabase
 const fetchFeaturedDeals = async () => {
   const { data, error } = await supabase
-    .from('deals_next')
+    .from('deals_web')
     .select('id, productTitle, originalPrice, productPrice, discountPercentage, productImage, productUrl, GUID')
     .order('addedDateTime', { ascending: false }) // Sorting by addedDateTime
     .limit(50); // Limiting to 50 deals
