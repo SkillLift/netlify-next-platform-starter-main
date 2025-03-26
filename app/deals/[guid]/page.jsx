@@ -24,6 +24,7 @@ export default function ProductPage() {
   const { guid } = params;
   const [product, setProduct] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [buildTime] = useState(new Date().toLocaleString()); // Captures the build time once
 
   useEffect(() => {
     if (guid) {
@@ -95,7 +96,7 @@ export default function ProductPage() {
               </span>
             </div>
             <div style={styles.timerBadge}>
-              ⏳ {new Date().toLocaleTimeString()}
+              📅 Current time: {buildTime}
             </div>
           </div>
 
@@ -121,6 +122,7 @@ export default function ProductPage() {
     </div>
   );
 }
+
 
 const styles = {
   pageContainer: {
