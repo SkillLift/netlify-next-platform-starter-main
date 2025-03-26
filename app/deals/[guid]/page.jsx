@@ -55,7 +55,7 @@ export default function ProductPage() {
           <p style={styles.errorText}>
             This deal has either expired or flown away. Check out our latest offers!
           </p>
-          <button 
+          <button
             style={styles.ctaButton}
             onClick={() => window.location.href = '/'}
           >
@@ -84,7 +84,7 @@ export default function ProductPage() {
         {/* Details Section */}
         <div style={styles.detailsSection}>
           <h1 style={styles.productTitle}>{product.productTitle}</h1>
-          
+
           <div style={styles.priceContainer}>
             <div style={styles.priceWrapper}>
               <span style={styles.currentPrice}>
@@ -100,8 +100,8 @@ export default function ProductPage() {
           </div>
 
           <p style={styles.dealDescription}>
-            Limited-time offer! Get this exclusive deal before it's gone forever. 
-            Don't miss out on incredible savings!
+            Limited-time offer! Get this exclusive deal before it&apos;s gone forever.
+            Don&apos;t miss out on incredible savings!
           </p>
 
           <a
