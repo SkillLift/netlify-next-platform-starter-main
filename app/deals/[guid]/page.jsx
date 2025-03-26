@@ -1,64 +1,42 @@
-"use client";
+// app/deals/[guid]/page.jsx
+import { supabase } from "../../../supabaseClient";
 
-import { useParams } from 'next/navigation';
-import { useEffect, useState } from 'react';
-import { supabase } from '../../../supabaseClient';
+// Generates static paths at build time
+export async function generateStaticParams() {
+  const { data: deals, error } = await supabase.from("deals_web").select("GUID");
 
-async function fetchProductData(guid) {
-  const { data, error } = await supabase
-    .from('deals_web')
-    .select('*')
-    .eq('GUID', guid)
-    .single();
-
-  if (error) {
-    console.error('Error fetching product:', error.message);
-    return null;
+  if (error || !deals) {
+    return [];
   }
 
-  return data;
+  return deals.map((deal) => ({
+    guid: deal.GUID,
+  }));
 }
 
-export default function ProductPage() {
-  const params = useParams();
+// Fetches product data at build time
+export default async function ProductPage({ params }) {
   const { guid } = params;
-  const [product, setProduct] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [buildTime] = useState(new Date().toLocaleString()); // Captures the build time once
 
-  useEffect(() => {
-    if (guid) {
-      setIsLoading(true);
-      fetchProductData(guid)
-        .then(data => {
-          setProduct(data);
-          setIsLoading(false);
-        })
-        .catch(() => setIsLoading(false));
-    }
-  }, [guid]);
+  // Fetch product from Supabase
+  const { data: product, error } = await supabase
+    .from("deals_web")
+    .select("*")
+    .eq("GUID", guid)
+    .single();
 
-  if (isLoading) {
-    return (
-      <div style={styles.loadingContainer}>
-        <div style={styles.spinner}></div>
-        <p style={styles.loadingText}>Discovering Amazing Deals...</p>
-      </div>
-    );
-  }
-
-  if (!product) {
+  if (error || !product) {
     return (
       <div style={styles.errorContainer}>
         <div style={styles.errorContent}>
           <div style={styles.errorIcon}>😞</div>
-          <h1 style={styles.errorTitle}>Deal Disappeared!</h1>
+          <h1 style={styles.errorTitle}>Deal Not Found!</h1>
           <p style={styles.errorText}>
-            This deal has either expired or flown away. Check out our latest offers!
+            This deal has expired or no longer exists. Check out our latest offers!
           </p>
           <button
             style={styles.ctaButton}
-            onClick={() => window.location.href = '/'}
+            onClick={() => (window.location.href = "/")}
           >
             Explore New Deals
           </button>
@@ -96,7 +74,7 @@ export default function ProductPage() {
               </span>
             </div>
             <div style={styles.timerBadge}>
-              📅 Current time: {buildTime}
+              📅 Page built at: {new Date().toLocaleString()}
             </div>
           </div>
 
@@ -122,7 +100,6 @@ export default function ProductPage() {
     </div>
   );
 }
-
 
 const styles = {
   pageContainer: {
