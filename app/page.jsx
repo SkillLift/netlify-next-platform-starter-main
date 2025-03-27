@@ -1,7 +1,7 @@
 import { supabase } from '../supabaseClient';
-import '../styles/styles.css'; // Default to PC styles
+import '../styles/styles.css';
 
-// Dynamically load the mobile stylesheet if on a smaller screen
+// Dynamically load mobile stylesheet
 if (typeof window !== 'undefined') {
   const isMobile = window.matchMedia('(max-width: 768px)').matches;
   if (isMobile) {
@@ -9,14 +9,14 @@ if (typeof window !== 'undefined') {
   }
 }
 
-// Function to truncate titles to a maximum of 5 words
+// Truncate title function
 function truncateTitle(title, wordLimit) {
-  if (!title) return ''; // Add null check
+  if (!title) return '';
   const words = title.split(' ');
   return words.length > wordLimit ? words.slice(0, wordLimit).join(' ') + '...' : title;
 }
 
-// Function to get a random label
+// Get a random label
 function getRandomLabel() {
   const labels = [
     { label: 'New', className: 'label-new' },
@@ -27,49 +27,26 @@ function getRandomLabel() {
   return labels[Math.floor(Math.random() * labels.length)];
 }
 
-// Function to get the start of today (midnight)
-function getStartOfToday() {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0); // Set to midnight
-  return today;
-}
-
-// Fetch deals from Supabase and filter for today's deals
+// ✅ Fetch latest 20 deals (no date filter)
 async function fetchDeals() {
   const { data, error } = await supabase
     .from('deals_web')
-    .select(
-      'id, productTitle, originalPrice, productPrice, discountPercentage, productImage, productUrl, GUID, addedDateTime'
-    )
-    .order('addedDateTime', { ascending: false });
+    .select('id, productTitle, originalPrice, productPrice, discountPercentage, productImage, productUrl, GUID, addedDateTime')
+    .order('addedDateTime', { ascending: false }) // Latest deals first
+    .limit(20); // Fetch only the last 20 deals
 
   if (error) {
     console.error('Error fetching deals:', error.message);
     return [];
   }
 
-  const startOfToday = getStartOfToday();
-
-  // Filter deals to only show those added today
-  return data.filter((deal) => {
-    const addedDate = new Date(deal.addedDateTime);
-    return addedDate >= startOfToday;
-  });
+  return data;
 }
 
-// Generate Static Params for ISR
-export async function generateStaticParams() {
-  const deals = await fetchDeals();
-
-  return deals.map((deal) => ({
-    dealId: deal.id.toString(),
-  }));
-}
-
-// Home Page Component
+// ✅ Server Component with ISR
 export default async function HomePage() {
-  const deals = await fetchDeals(); // Fetch today's deals
-  const currentDateTime = new Date().toLocaleString(); // Get current server time
+  const deals = await fetchDeals(); // Fetch latest 20 deals
+  const currentDateTime = new Date().toLocaleString();
 
   return (
     <div className="homepage">
@@ -83,10 +60,7 @@ export default async function HomePage() {
             <a key={deal.id} href={`/deals/${deal.GUID}`} className="deal-item-container">
               <div className="deal-item">
                 {deal.productImage && (
-                  <img
-                    src={deal.productImage}
-                    alt={deal.productTitle}
-                  />
+                  <img src={deal.productImage} alt={deal.productTitle} />
                 )}
                 <p className="deal-title">
                   {truncateTitle(deal.productTitle, 5)}
@@ -107,3 +81,6 @@ export default async function HomePage() {
     </div>
   );
 }
+
+// ✅ Enable ISR (Revalidate every 1 hour)
+export const revalidate = 3600;
