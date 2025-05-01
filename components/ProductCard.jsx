@@ -1,34 +1,18 @@
 import React from 'react';
-import { Star, ExternalLink, Heart, /* Import other potential icons */ } from 'lucide-react';
+import { Star, ExternalLink, Heart } from 'lucide-react';
+import PropTypes from 'prop-types';
 
-interface Product {
-  id: number;
-  title: string;
-  description: string;
-  price: number;
-  rating: number;
-  image: string;
-  icon: string; // Change the type to string
-}
+const iconMap = {
+  Star,
+  Heart,
+  // Add more icons as needed
+};
 
-interface ProductCardProps {
-  product: Product;
-}
-
-export default function ProductCard({ product }: ProductCardProps) {
+export default function ProductCard({ product }) {
   const { title, description, price, rating, image, icon } = product;
 
-  // Dynamically select the icon component
   const IconComponent = React.useMemo(() => {
-    switch (icon) {
-      case 'Star':
-        return Star;
-      case 'Heart':
-        return Heart;
-      // Add cases for other icons you might use
-      default:
-        return null; // Or a default icon if you prefer
-    }
+    return iconMap[icon] || null;
   }, [icon]);
 
   return (
@@ -64,3 +48,16 @@ export default function ProductCard({ product }: ProductCardProps) {
     </div>
   );
 }
+
+ProductCard.propTypes = {
+  product: PropTypes.shape({
+    id: PropTypes.number,
+    title: PropTypes.string,
+    description: PropTypes.string,
+    price: PropTypes.number,
+    rating: PropTypes.number,
+    image: PropTypes.string,
+    icon: PropTypes.string,
+  }).isRequired,
+};
+ 

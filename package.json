@@ -16,6 +16,7 @@
         "lucide-react": "^0.503.0",
         "markdown-to-jsx": "^7.4.5",
         "next": "15.0.2",
+        "prop-types": "^15.8.1",
         "react": "18.3.1",
         "react-dom": "18.3.1",
         "styled-components": "^6.1.14",
