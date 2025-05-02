@@ -75,7 +75,6 @@ export default function ProductPageClient({ product }) {
       </div>
 
       <div className="mt-16">
-        <h2 className="text-xl font-semibold text-gray-900 mb-4">Why you'll love this product</h2>
         <ul className="list-disc pl-6 text-gray-700 space-y-2">
           <li>Top-rated by verified buyers</li>
           <li>Curated as part of our best deals</li>
