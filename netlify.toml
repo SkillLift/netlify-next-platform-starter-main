@@ -1,3 +1,9 @@
 [build]
   publish = ".next"
   command = "npm run build"
+
+  # netlify.toml
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -20,7 +20,6 @@ export default function ProductCard({ product }) {
           className="w-full h-auto object-contain max-h-48 mx-auto"
         />
         <div className="absolute top-4 right-4 bg-white p-2 rounded-full shadow-md">
-          <Star className="w-5 h-5 text-blue-600" />
         </div>
       </div>
 
@@ -33,7 +32,6 @@ export default function ProductCard({ product }) {
 
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center">
-              <Star className="w-5 h-5 text-yellow-400 fill-current" />
               <span className="ml-1 text-gray-600">{discountPercentage}% off</span>
             </div>
             <span className="text-2xl font-bold text-gray-900">£{productPrice}</span>

@@ -78,28 +78,7 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-      {/* Features Section */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="text-center p-6">
-              <Star className="w-12 h-12 text-yellow-500 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold mb-2">Best Sellers</h3>
-              <p className="text-gray-600">Discover top-rated products loved by thousands</p>
-            </div>
-            <div className="text-center p-6">
-              <Heart className="w-12 h-12 text-red-500 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold mb-2">Curated Selection</h3>
-              <p className="text-gray-600">Hand-picked products just for you</p>
-            </div>
-            <div className="text-center p-6">
-              <Gift className="w-12 h-12 text-blue-500 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold mb-2">Special Deals</h3>
-              <p className="text-gray-600">Exclusive discounts and offers</p>
-            </div>
-          </div>
-        </div>
-      </section>
+ 
       {/* Products Grid */}
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
