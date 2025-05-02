@@ -32,14 +32,7 @@ const Header = () => {
             </div>
 
             <div className="flex items-center space-x-4">
-              <div className="hidden md:flex items-center">
-                <input
-                  type="text"
-                  placeholder="Search products..."
-                  className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-                <Search className="h-5 w-5 text-gray-400 -ml-8" />
-              </div>
+             
               <button 
                 className="md:hidden"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
