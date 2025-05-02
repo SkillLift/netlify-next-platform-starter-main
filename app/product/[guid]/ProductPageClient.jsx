@@ -33,9 +33,9 @@ export default function ProductPageClient({ product }) {
       {shouldRedirect && (
         <div className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50">
           <div className="bg-white rounded-xl shadow-lg p-8 max-w-sm text-center">
-            <h2 className="text-2xl font-bold mb-4">Redirecting...</h2>
+            <h2 className="text-2xl font-bold mb-4">Redirecting to amazon...</h2>
             <p className="text-gray-700 mb-2">
-                      You&apos;ll be redirected in {countdown} second{countdown !== 1 ? 's' : ''}.
+                      We are taking you to amazon in {countdown} second{countdown !== 1 ? 's' : ''}.
             </p>
 
             <p className="text-sm text-gray-500">{product.productTitle}</p>
@@ -75,14 +75,6 @@ export default function ProductPageClient({ product }) {
             Buy on Amazon
           </a>
         </div>
-      </div>
-
-      <div className="mt-16">
-        <ul className="list-disc pl-6 text-gray-700 space-y-2">
-          <li>Top-rated by verified buyers</li>
-          <li>Curated as part of our best deals</li>
-          <li>Shipped directly from Amazon</li>
-        </ul>
       </div>
     </div>
   );
