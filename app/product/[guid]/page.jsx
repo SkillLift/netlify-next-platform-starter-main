@@ -1,64 +1,53 @@
-'use client';
-
-import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+// app/product/[guid]/page.jsx
 import { supabase } from '../../../supabaseClient';
-import { Star, ExternalLink } from 'lucide-react';
+import { notFound } from 'next/navigation';
 
-const ProductDetailPage = () => {
-  const [product, setProduct] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const router = useRouter();
-  
-  const guid = router.query?.guid; // Safely access the `guid` from `router.query`
+export async function generateStaticParams() {
+  const { data, error } = await supabase
+    .from('deals_web')
+    .select('GUID');
 
-  useEffect(() => {
-    if (guid) {
-      const fetchProductDetails = async () => {
-        const { data, error } = await supabase
-          .from('deals_web')
-          .select('*')
-          .eq('GUID', guid)
-          .single(); // Fetch the product by GUID
-        
-        if (error) {
-          console.error('Error fetching product details:', error.message);
-        } else {
-          setProduct(data);
-        }
-        
-        setLoading(false);
-      };
+  if (error) {
+    console.error('Failed to fetch GUIDs:', error.message);
+    return [];
+  }
 
-      fetchProductDetails();
-    }
-  }, [guid]); // Re-run when `guid` changes
+  return data.map((item) => ({ guid: item.GUID }));
+}
 
-  if (loading) return <div>Loading...</div>;
+async function getProduct(GUID) {
+  const { data, error } = await supabase
+    .from('deals_web')
+    .select('*')
+    .eq('GUID', GUID)
+    .single();
 
-  if (!product) return <div>Product not found</div>;
+  if (error) {
+    console.error('Error fetching product:', error.message);
+    return null;
+  }
+
+  return data;
+}
+
+export default async function ProductPage({ params: { guid } }) {
+  const product = await getProduct(guid);
+
+  if (!product) return notFound();
 
   return (
-    <div className="product-detail-page">
-      <div className="product-image">
-        <img src={product.productImage} alt={product.productTitle} />
-      </div>
-      <h2 className="product-title">{product.productTitle}</h2>
-      <p className="product-description">{product.description || 'No description available'}</p>
-      <div className="product-price">
-        <span className="price">${product.productPrice}</span>
-        <span className="discount">{product.discountPercentage}% off</span>
-      </div>
-      <div className="product-rating">
-        <Star className="w-5 h-5 text-yellow-400" />
-        <span>{product.rating || 'No rating available'}</span>
-      </div>
-      <a href={product.productUrl} target="_blank" rel="noopener noreferrer" className="view-on-amazon">
-        View on Amazon
-        <ExternalLink className="w-4 h-4 inline-block ml-2" />
+    <div className="p-6 max-w-xl mx-auto">
+      <h1 className="text-2xl font-bold mb-4">{product.productTitle}</h1>
+      <img
+        src={product.productImage}
+        alt={product.productTitle}
+        className="w-full h-auto object-contain max-h-64 mb-4"
+      />
+      <div className="text-xl font-semibold text-gray-900">£{product.productPrice}</div>
+      <div className="text-sm text-green-600">{product.discountPercentage}% OFF</div>
+      <a href={product.productUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+        Buy Now
       </a>
     </div>
   );
-};
-
-export default ProductDetailPage;
+}
