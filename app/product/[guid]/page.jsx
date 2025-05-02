@@ -1,6 +1,7 @@
 import { supabase } from '../../../supabaseClient';
 import { notFound } from 'next/navigation';
 import { ShoppingBag, Star } from 'lucide-react';
+import '../../../styles/styles.css';
 
 export async function generateStaticParams() {
   const { data, error } = await supabase
