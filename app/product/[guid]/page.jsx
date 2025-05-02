@@ -59,12 +59,12 @@ export default async function ProductPage({ params }) {
             </span>
           </div>
 
-          <div className="flex items-center gap-1 mb-6 text-yellow-500">
+          {/* <div className="flex items-center gap-1 mb-6 text-yellow-500">
             {[...Array(5)].map((_, i) => (
               <Star key={i} className="w-5 h-5 fill-current" />
             ))}
             <span className="text-sm text-gray-500 ml-2">(Highly rated)</span>
-          </div>
+          </div> */}
 
           <p className="text-base-content/80 mb-8 leading-relaxed">
             Get this product now with a limited-time deal. Prices and availability are subject to change.
@@ -83,14 +83,14 @@ export default async function ProductPage({ params }) {
       </div>
 
       {/* Additional Information */}
-      <div className="mt-16">
+      {/* <div className="mt-16">
         <h2 className="text-2xl font-semibold mb-4 text-base-content">Why you&apos;ll love this product</h2>
         <ul className="list-disc pl-6 text-base-content/80 space-y-2">
           <li>Top-rated by verified buyers</li>
           <li>Curated as part of our best deals</li>
           <li>Shipped directly from Amazon</li>
         </ul>
-      </div>
+      </div> */}
     </div>
   );
 }

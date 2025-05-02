@@ -67,7 +67,7 @@ export function Footer() {
           </div>
           
           <div className="mt-8 pt-8 border-t border-gray-800 text-sm text-center">
-            <p>© {new Date().getFullYear()} AmazonPicks. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} Huge Bargains UK. All rights reserved.</p>
             <p className="mt-2">
               As an Amazon Associate, we earn from qualifying purchases.
             </p>
