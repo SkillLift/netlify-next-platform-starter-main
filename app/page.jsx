@@ -59,11 +59,11 @@ export default async function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
           <div className="text-center">
             <h1 className="text-5xl font-bold text-gray-900 mb-8 tracking-tight">
-              Discover Amazing Products
+              Discover Amazing Deals & Bargains
             </h1>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto mb-12">
-              Curated selection of the best products on Amazon, handpicked just for you.
-              Get exclusive deals and recommendations.
+              Curated selection of the best deals on Amazon, handpicked just for you.
+              Get exclusive bargains and recommendations.
             </p>
             <div className="flex justify-center gap-4">
               <button className="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors flex items-center gap-2">
@@ -101,7 +101,7 @@ export default async function HomePage() {
           </p><Link href="/browse">
             <button className="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors inline-flex items-center gap-2">
               <Coffee className="w-5 h-5" />
-              Browse All Products
+              Browse All Deals
             </button>
           </Link>
         </div>

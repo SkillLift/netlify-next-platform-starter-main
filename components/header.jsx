@@ -20,7 +20,7 @@ const Header = () => {
             <div className="flex items-center">
               <Link href="/" className="flex items-center">
                 <ShoppingBag className="h-8 w-8 text-blue-600" />
-                <span className="ml-2 text-xl font-bold text-gray-900">HugeBargainsUK</span>
+                <span className="ml-2 text-xl font-bold text-gray-900">Huge Bargains UK</span>
               </Link>
             </div>
             

@@ -9,7 +9,7 @@ export function Footer() {
             <div>
               <h3 className="text-white text-lg font-semibold mb-4">About Us</h3>
               <p className="text-sm">
-                We curate the best products from Amazon to help you make informed purchasing decisions.
+                We curate the best deals from Amazon to help you make informed purchasing decisions.
               </p>
             </div>
             
@@ -37,18 +37,18 @@ export function Footer() {
             <div>
               <h3 className="text-white text-lg font-semibold mb-4">Connect</h3>
               <div className="flex space-x-4">
-                <a href="#" className="hover:text-white transition-colors">
+                <a href="https://www.facebook.com/groups/huge.bargains.uk.latest.discount.codes.deals" className="hover:text-white transition-colors">
                   <Facebook className="w-5 h-5" />
                 </a>
-                <a href="#" className="hover:text-white transition-colors">
+                {/* <a href="#" className="hover:text-white transition-colors">
                   <Twitter className="w-5 h-5" />
-                </a>
-                <a href="#" className="hover:text-white transition-colors">
+                </a> */}
+                <a href="https://www.instagram.com/huge.bargains.uk/" className="hover:text-white transition-colors">
                   <Instagram className="w-5 h-5" />
                 </a>
-                <a href="#" className="hover:text-white transition-colors">
+                {/* <a href="#" className="hover:text-white transition-colors">
                   <Mail className="w-5 h-5" />
-                </a>
+                </a> */}
               </div>
               <p className="mt-4 text-sm">
                 Subscribe to our newsletter for the latest deals and updates.

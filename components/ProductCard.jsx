@@ -13,7 +13,7 @@ export default function ProductCard({ product }) {
 
   return (
     <div className="flex flex-col bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300 w-full max-w-xs">
-      <div className="relative bg-gray-100">
+      <div className="relative">
         <img
           src={productImage}
           alt={productTitle}
@@ -28,7 +28,7 @@ export default function ProductCard({ product }) {
           <h3 className="text-lg font-semibold text-gray-900 mb-1 truncate" title={productTitle}>
             {productTitle}
           </h3>
-          <p className="text-gray-600 text-sm mb-3">Limited-time deal</p>
+          {/* <p className="text-gray-600 text-sm mb-3">Limited-time deal</p> */}
 
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center">
