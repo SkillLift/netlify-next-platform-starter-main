@@ -33,7 +33,17 @@ export function Footer() {
                 <li><Link href="/categories/books" className="hover:text-white transition-colors">Books</Link></li>
               </ul>
             </div>
-            
+            <div>
+              <h3 className="text-white text-lg font-semibold mb-4">Policies</h3>
+              <ul className="space-y-2 text-sm">
+                <li><Link href="/terms-conditions" className="hover:text-white transition-colors"> Terms & Conditions</Link></li>
+                <li><Link href="/disclaimer" className="hover:text-white transition-colors"> Disclaimer</Link></li>
+                <li><Link href="/cookie-policy-uk" className="hover:text-white transition-colors"> Cookie Policy (UK)</Link></li>
+                <li><Link href="/privacy-statement-uk-2" className="hover:text-white transition-colors"> Privacy Statement (UK)</Link></li>
+                <li><Link href="/faqs" className="hover:text-white transition-colors"> FAQs</Link></li>
+
+              </ul>
+            </div>
             <div>
               <h3 className="text-white text-lg font-semibold mb-4">Connect</h3>
               <div className="flex space-x-4">
