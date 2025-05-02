@@ -1,6 +1,7 @@
 import { supabase } from '../../../supabaseClient';
 import { notFound } from 'next/navigation';
 import ProductPageClient from './ProductPageClient';
+import '../../../styles/styles.css';
 
 async function getProduct(GUID) {
   const { data, error } = await supabase

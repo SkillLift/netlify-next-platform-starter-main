@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { ShoppingBag } from 'lucide-react';
+import '../../../styles/styles.css';
+
 
 export default function ProductPageClient({ product }) {
   const searchParams = useSearchParams();
