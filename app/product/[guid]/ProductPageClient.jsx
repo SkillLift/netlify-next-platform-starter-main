@@ -33,8 +33,9 @@ export default function ProductPageClient({ product }) {
           <div className="bg-white rounded-xl shadow-lg p-8 max-w-sm text-center">
             <h2 className="text-2xl font-bold mb-4">Redirecting...</h2>
             <p className="text-gray-700 mb-2">
-              You'll be redirected in {countdown} second{countdown !== 1 ? 's' : ''}.
+                      You&apos;ll be redirected in {countdown} second{countdown !== 1 ? 's' : ''}.
             </p>
+
             <p className="text-sm text-gray-500">{product.productTitle}</p>
           </div>
         </div>
