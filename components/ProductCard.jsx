@@ -32,7 +32,6 @@ export default function ProductCard({ product }) {
 
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center">
-              <span className="ml-1 text-gray-600">{discountPercentage}% off</span>
             </div>
             <span className="text-2xl font-bold text-gray-900">£{productPrice}</span>
           </div>
