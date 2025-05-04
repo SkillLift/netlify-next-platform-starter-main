@@ -35,7 +35,7 @@ function getRandomLabel() {
 async function fetchDeals() {
   const { data, error } = await supabase
     .from('deals_web')
-    .select('id, productTitle, originalPrice, productPrice, discountPercentage, productImage, productUrl, GUID, addedDateTime')
+    .select('id, productTitle, productCoupon, originalPrice, productPrice, discountPercentage, productImage, productUrl, GUID, addedDateTime')
     .order('addedDateTime', { ascending: false }) // Latest deals first
     .limit(20); // Fetch only the last 20 deals
 
@@ -80,15 +80,24 @@ export default async function HomePage() {
       </section>
  
       {/* Products Grid */}
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {deals.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        </div>
-      </section>
+<section className="py-16">
+  {/* Last Update Timestamp */}
+  {deals.length > 0 && (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4 text-gray-600">
+      <p className="text-md font-medium">
+        Last Update: {new Date(deals[0].addedDateTime).toLocaleString()}
+      </p>
+    </div>
+  )}
+
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      {deals.map((product) => (
+        <ProductCard key={product.id} product={product} />
+      ))}
+    </div>
+  </div>
+</section>
 
       {/* CTA Section */}
       <section className="bg-blue-600 py-16">
