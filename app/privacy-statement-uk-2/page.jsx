@@ -44,7 +44,7 @@ export default function PrivacyPolicyPage() {
             <li><strong>Service Providers:</strong> To vendors who help us operate the site or provide services.</li>
             <li><strong>Legal Obligations:</strong> When required to comply with laws or defend legal rights.</li>
           </ul>
-        </section>
+        </section> 
 
         <section>
           <h2 className="font-semibold text-lg mb-2">4. Your Choices and Rights</h2>
