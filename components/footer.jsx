@@ -36,7 +36,7 @@ export function Footer() {
             <div>
               <h3 className="text-white text-lg font-semibold mb-4">Policies</h3>
               <ul className="space-y-2 text-sm">
-                <li><Link href="/terms-conditions" className="hover:text-white transition-colors"> Terms & Conditions</Link></li>
+                <li><Link href="/terms-and-conditions" className="hover:text-white transition-colors"> Terms & Conditions</Link></li>
                 <li><Link href="/disclaimer" className="hover:text-white transition-colors"> Disclaimer</Link></li>
                 <li><Link href="/cookie-policy-uk" className="hover:text-white transition-colors"> Cookie Policy (UK)</Link></li>
                 <li><Link href="/privacy-statement-uk-2" className="hover:text-white transition-colors"> Privacy Statement (UK)</Link></li>

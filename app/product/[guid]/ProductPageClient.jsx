@@ -30,14 +30,13 @@ export default function ProductPageClient({ product }) {
   }, [shouldRedirect, product.productUrl]);
 
   // Function to handle copying the coupon code
-  const handleCopyCoupon = () => {
-    if (product.productCoupon) {
-      navigator.clipboard.writeText(product.productCoupon).then(() => {
-        setCopied(true);  // Set copied state to true when successful
-        setTimeout(() => setCopied(false), 2000);  // Reset copied state after 2 seconds
-      }).catch(() => {
-        alert('Failed to copy the coupon. Please try again.');
-      });
+  const handleCopyCoupon = async () => {
+    try {
+      await navigator.clipboard.writeText(product.productCoupon);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      alert('Failed to copy the coupon. Please try again.');
     }
   };
 
@@ -47,19 +46,13 @@ export default function ProductPageClient({ product }) {
         <div className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50">
           <div className="bg-white rounded-xl shadow-lg p-8 max-w-sm text-center">
             <h2 className="text-2xl font-bold mb-4">Redirecting to amazon...</h2>
-            <p className="text-gray-700 mb-2">
+            <p className="text-gray-700 mb-2" aria-live="polite">
               We are taking you to amazon in {countdown} second{countdown !== 1 ? 's' : ''}.
             </p>
-
             <p className="text-sm text-gray-500">{product.productTitle}</p>
           </div>
         </div>
       )}
-
-      {/* Last Update Section */}
-      <div className="mb-6 text-gray-600">
-        <p className="text-lg font-semibold">Last Update: {dayjs(product.addedDateTime).format('MMMM D, YYYY [at] h:mm A')}</p>
-      </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
         <div className="bg-gray-100 p-6 rounded-2xl shadow-sm">
@@ -73,9 +66,11 @@ export default function ProductPageClient({ product }) {
         <div>
           <h1 className="text-3xl font-bold text-gray-900 mb-4">{product.productTitle}</h1>
           <div className="flex items-center gap-4 mb-6">
-            <span className="text-2xl font-semibold text-blue-600">£{product.productPrice}</span>
+            <span className="text-2xl font-semibold text-blue-600">
+              Only £{product.productPrice}
+            </span>
             <span className="text-sm text-green-600 bg-green-100 px-3 py-1 rounded-full font-medium">
-              {product.discountPercentage}% OFF
+              {/* Add discount or offer info here if needed */}
             </span>
           </div>
 
@@ -106,10 +101,13 @@ export default function ProductPageClient({ product }) {
             <ShoppingBag className="w-5 h-5" />
             Buy on Amazon
           </a>
+
+          {/* Last Update - moved here */}
+          <div className="sr-only">
+            Last updated on {dayjs(product.addedDateTime).format('MMMM D, YYYY [at] h:mm A')}
+          </div>
         </div>
       </div>
-
-      
     </div>
   );
 }
