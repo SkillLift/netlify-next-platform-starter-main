@@ -4,6 +4,8 @@ import { ShoppingBag, Star, TrendingUp, Heart, Gift, Coffee, Headphones, Watch, 
 import Link from "next/link"; // Import Link from next/link
 import { products } from './products';
 import ProductCard from '../components/ProductCard';
+import CookieConsentBanner from '../components/CookieConsentBanner';
+
 
 // Dynamically load mobile stylesheet
 if (typeof window !== 'undefined') {
@@ -97,7 +99,7 @@ export default async function HomePage() {
     </div>
   </div>
 </section>
-
+<CookieConsentBanner />
       {/* CTA Section */}
       <section className="bg-blue-600 py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

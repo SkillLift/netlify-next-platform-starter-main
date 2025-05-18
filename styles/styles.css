@@ -228,3 +228,16 @@ hr {
     font-size: 0.9em;
   }
 }
+/* Add to your styles.css */
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}
