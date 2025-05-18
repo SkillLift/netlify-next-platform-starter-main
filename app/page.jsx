@@ -35,9 +35,9 @@ function getRandomLabel() {
 async function fetchDeals() {
   const { data, error } = await supabase
     .from('deals_web')
-    .select('id, productTitle, productCoupon, originalPrice, productPrice, discountPercentage, productImage, productUrl, GUID, addedDateTime')
-    .order('addedDateTime', { ascending: false }) // Latest deals first
-    .limit(20); // Fetch only the last 20 deals
+    .select('id, productTitle, productCoupon, originalPrice, productPrice, discountPercentage, productImage, productUrl, slug, addedDateTime')
+    .order('addedDateTime', { ascending: false })
+    .limit(20);
 
   if (error) {
     console.error('Error fetching deals:', error.message);
@@ -45,8 +45,7 @@ async function fetchDeals() {
   }
 
   return data;
-}
-
+} 
 // ✅ Server Component with ISR
 export default async function HomePage() {
   const deals = await fetchDeals(); // Fetch latest 20 deals
