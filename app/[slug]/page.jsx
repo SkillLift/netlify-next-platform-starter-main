@@ -1,7 +1,7 @@
-import { supabase } from '../../../supabaseClient';
+import { supabase } from '../../supabaseClient';
 import { notFound } from 'next/navigation';
 import ProductPageClient from './ProductPageClient';
-import '../../../styles/styles.css';
+import '../../styles/styles.css';
 
 async function getProduct(slug) {
   try {

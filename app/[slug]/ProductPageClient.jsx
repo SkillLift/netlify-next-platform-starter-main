@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { ShoppingBag, Clipboard } from 'lucide-react';  // Import Clipboard icon
 import dayjs from 'dayjs';  // To format the date
-import '../../../styles/styles.css';
+import '../../styles/styles.css';
 
 export default function ProductPageClient({ product }) {
   const searchParams = useSearchParams();

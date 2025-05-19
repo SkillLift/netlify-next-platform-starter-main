@@ -38,7 +38,7 @@ export default function ProductCard({ product }) {
         </div>
 
         <Link
-          href={`/product/${slug}`}
+          href={`/${slug}`}
           className="w-full inline-block bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors text-center mt-auto"
         >
           View Details
