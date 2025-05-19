@@ -67,7 +67,7 @@ export default function ProductPageClient({ product }) {
           <h1 className="text-3xl font-bold text-gray-900 mb-4">{product.productTitle}</h1>
           <div className="flex items-center gap-4 mb-6">
             <span className="text-2xl font-semibold text-blue-600">
-              Only £{product.productPrice}
+              £{product.productPrice}
             </span>
             <span className="text-sm text-green-600 bg-green-100 px-3 py-1 rounded-full font-medium">
               {/* Add discount or offer info here if needed */}
