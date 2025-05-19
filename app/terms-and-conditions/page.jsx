@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 export const metadata = {
   title: 'Terms & Conditions | Huge Bargains UK',
   description: 'Review the terms and conditions for using Huge Bargains UK website and participating in our promotions.',
@@ -13,7 +15,7 @@ export default function TermsAndConditionsPage() {
         <section>
           <h2 className="font-semibold text-lg mb-2">1. Acceptance of Terms</h2>
           <p>
-            By accessing or using Huge Bargains UK (&quot;the Site&quot;), you agree to be bound by these Terms. 
+            By accessing or using Huge Bargains UK (&quot;the Site&quot;), you agree to be bound by these Terms.
             If you disagree with any part, you must discontinue use immediately.
           </p>
         </section>
@@ -48,7 +50,7 @@ export default function TermsAndConditionsPage() {
         <section>
           <h2 className="font-semibold text-lg mb-2">5. Limitation of Liability</h2>
           <p>
-            We exclude liability for indirect or consequential damages. Our total liability is limited 
+            We exclude liability for indirect or consequential damages. Our total liability is limited
             to the maximum permitted under UK law.
           </p>
         </section>
@@ -57,9 +59,9 @@ export default function TermsAndConditionsPage() {
           <h2 className="font-semibold text-lg mb-2">6. Third-Party Links</h2>
           <p>
             We are not responsible for external sites. Review their terms separately. See our{' '}
-            <a href="/privacy-policy" className="text-blue-600 hover:underline">
+            <Link href="/privacy-policy" className="text-blue-600 hover:underline">
               Privacy Policy
-            </a>{' '}
+            </Link>{' '}
             for data handling details.
           </p>
         </section>
