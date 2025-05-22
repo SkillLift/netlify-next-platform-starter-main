@@ -22,7 +22,7 @@ export default function FAQPage() {
         <div>
           <h2 className="font-semibold">2. How does Huge Bargains UK work?</h2>
           <p>
-            We curate and list deals and giveaways from various sources, including online retailers, brands, and independent sellers. Simply browse our website to find deals or enter giveaways that interest you. Click on the links provided to access these offers.
+            We curate the best deals from Amazon to help you make informed purchasing decisions. As an Amazon Associate, we earn from qualifying purchases.
           </p>
         </div>
 
