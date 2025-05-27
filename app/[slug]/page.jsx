@@ -12,7 +12,7 @@ async function getProduct(slug) {
       .from('deals_web')
       .select('*')
       .eq('slug', slug)
-      .eq('id', idFromSlug) // Double-check ID match
+     // .eq('id', idFromSlug) // Double-check ID match
       .single();
 
     if (error || !data) {
